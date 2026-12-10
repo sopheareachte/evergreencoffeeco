@@ -70,40 +70,51 @@ var MENU = {
   food: {
     tag: 'Something to eat',
     breakfast: [
+      ['Scrambled Eggs', '6.50'],
       ['Egg & Cheese', '7.25'],
       ['Breakfast Delight', '7.50', 'egg, green onions, cheese'],
-      ['Ham, Egg & Cheese', '8.50'],
-      ['Turkey, Egg & Cheese', '8.50'],
-      ['Sausage, Egg & Cheese', '8.50'],
-      ['Bacon, Egg & Cheese', '8.50'],
-      ['Bacon, Ham, Egg & Cheese', '9.95'],
-      ['Bacon, Sausage, Egg & Cheese', '9.95'],
-      ['Breakfast Plate', '9.50', 'bacon, egg, tomato, cucumber & avocado · no bread']
+      ['Egg & Cheese + Meat', '8.50', 'choice of meat: ham, turkey, sausage or bacon'],
+      ['Bacon, Egg & Cheese + Meat', '9.95', 'choice of meat: ham, turkey or sausage'],
+      ['Breakfast Plate', '9.50', 'bacon, egg, tomato, cucumber & avocado \u00b7 no bread']
     ],
     sandwiches: [
-      ['Veggies', '9.50', 'cream cheese, lettuce, tomato, onion, cucumber, avocado'],
-      ['Veggie Hummus', '9.50', 'hummus spread, lettuce, tomato, cucumber, red onion, avocado'],
+      ['Veggies, Cream Cheese & Avocado', '9.50'],
+      ['Veggie Hummus & Avocado', '9.50'],
       ['BLT', '9.95', 'mayo, bacon, lettuce, tomato'],
-      ['Tuna', '9.95', 'mayo, lettuce, tomato, onion, cucumber, tuna'],
-      ['Salami', '9.95', 'mayo, lettuce, tomato, onion, cucumber, salami, cheese'],
-      ['Pastrami', '9.95', 'mayo, lettuce, tomato, onion, cucumber, pastrami, cheese'],
-      ['Roast Beef', '9.95', 'mayo, lettuce, tomato, onion, cucumber, roast beef, cheese'],
-      ['Turkey Club', '10.95', 'mayo, lettuce, tomato, onion, cucumber, turkey, bacon, cheese'],
-      ['Ham Club', '10.95', 'mayo, lettuce, tomato, onion, cucumber, ham, bacon, cheese'],
+      ['Tuna', '9.95'],
+      ['Salami & Cheese', '9.95'],
+      ['Pastrami & Cheese', '9.95'],
+      ['Roast Beef & Cheese', '9.95'],
+      ['Turkey Club', '10.95', 'turkey, cheese, bacon'],
+      ['Ham Club', '10.95', 'ham, cheese, bacon'],
       ['Nova Lox', '11.00', 'cream cheese, capers, onion, tomato, lox']
     ],
-    breads: ['Bagel', 'Croissant', 'Wheat', 'White', 'Sourdough', ['Gluten-free Sourdough', '+1.00']],
+    breads: ['Bagel'],
+    breadsLoaf: ['Wheat', 'White', 'Sourdough Bread'],
+    breadsPlus: ['Croissant', 'Pesto Bagel', 'Jalape\u00f1o Bagel', 'Cheese Bagel', 'Gluten-free Sourdough'],
+    breadsPlusPrice: '+1.00',
     addons: [
-      ['Croissant or Pesto, Jalape\u00f1o, Cheese Bagel', '+1.00'], ['Avocado', '+1.50'], ['Extra Meat', '+3.00'], ['Extra Cheese', '+1.00']
+      ['Avocado', '+1.50'],
+      ['Extra Cheese', '+1.00'],
+      ['Extra Cream Cheese', '+1.25'],
+      ['Extra Ham, Bacon or Turkey', '+3.00'],
+      ['Extra Lox, Pastrami or Roast Beef', '+5.00', '2 oz lox \u00b7 3 oz pastrami \u00b7 3 oz roast beef']
     ],
     bagels: [
-      ['Regular Bagel', '4.50'], ['Cheese Bagel', '5.50'], ['Pesto Bagel', '5.60'], ['Jalapeño Cheese Bagel', '5.50'],
-      ['Bagel with Butter', '4.00'], ['Bagel with Jam', '4.25'], ['Bagel with Peanut Butter', '4.25'], ['Extra Cream Cheese', '+1.25']
+      ['Bagel', '2.95', 'plain, sesame, everything or cinnamon raisin'],
+      ['Cheese Bagel', '3.25', 'or jalape\u00f1o cheese bagel'],
+      ['Pesto Bagel', '3.50']
+    ],
+    spreads: [
+      ['Bagel with Butter', '4.00'],
+      ['Bagel with Cream Cheese', '4.50', 'or with peanut butter or jam']
     ],
     pastries: [
-      ['Donut', '2.50'], ['Flavored Croissant', '4.25'], ['Banana Bread', '3.95'], ['Spinach Feta', '4.95'],
-      ['Muffin', '3.95'], ['Coffee Cake', '4.95'], ['Loaf Cake', '3.50'], ['Danish', '4.50'],
-      ['Loaded Oatmeal', '6.95', 'milk, banana, raisin, almond, walnut, brown sugar']
+      ['Donut', '2.50'], ['Muffin / Loaf Cake', '3.50'], ['Banana Bread', '3.95'], ['Almond Croissant', '4.25'],
+      [['Chocolate Croissant /', 'Spinach Feta / Danish'], '4.95'], ['Coffee Cake', '5.25']
+    ],
+    oatmeal: [
+      ['Loaded Oatmeal Cup', '6.95', 'milk, banana, raisin, almond, walnut, brown sugar']
     ]
   }
 };
@@ -137,6 +148,9 @@ var PHOTOS = {
 /* ---------- rendering ---------- */
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 function row(name, price, desc) {
+  if (name instanceof Array) {
+    return '<div class="row"><span class="n1">' + esc(name[0]) + '</span><span class="n">' + esc(name[1]) + '</span><span class="p">' + esc(price) + '</span></div>';
+  }
   return '<div class="row"><span class="n">' + esc(name) + '</span><span class="p">' + esc(price) + '</span>' +
          (desc ? '<span class="d">' + esc(desc) + '</span>' : '') + '</div>';
 }
@@ -165,8 +179,8 @@ function render(screen) {
   var m = MENU[screen], h = '';
   h += '<div class="top"><header class="bar"><span>' + esc(m.tag) + '</span></header>';
   if (screen === 'food') {
-    h += '<div class="bread"><em>Choose your bread</em><div class="chips">' +
-      m.breads.map(function (b) { return typeof b === 'string' ? pill(b) : pill(b[0], b[1]); }).join('') + '</div></div>';
+    h += '<div class="bread"><div class="chips"><em>Served on your choice of</em>' + m.breads.map(function (b) { return pill(b); }).join('') + '<span class="group">' + m.breadsLoaf.map(esc).join('<i class="sep">|</i>') + '</span></div>' +
+      '<div class="chips"><span class="group">' + m.breadsPlus.map(esc).join('<i class="sep">|</i>') + '<b class="gp">' + esc(m.breadsPlusPrice) + '</b></span></div></div>';
   }
   h += '</div>';
   if (screen === 'hot') {
@@ -193,17 +207,20 @@ function render(screen) {
       '</div>';
   } else {
     h += '<div class="grid food">' +
-      '<div class="stack"><section class="sec">' + head('Breakfast sandwiches') +
+      '<div class="stack"><section class="sec">' + head('Breakfast omelette') +
         m.breakfast.map(function (r) { return row(r[0], r[1], r[2]); }).join('') +
         '</section>' +
         '<div class="tiles">' + tile(PHOTOS.foodSlides) + '</div></div>' +
-      '<section class="sec">' + head('Sandwiches') +
-        m.sandwiches.map(function (r) { return row(r[0], r[1], r[2]); }).join('') +
-        '<div class="addons sw"><em>Add</em>' + m.addons.map(function (r) { return pill(r[0], r[1]); }).join('') + '</div>' +
-      '</section>' +
+      '<div class="stack"><section class="sec">' + head('Deli sandwiches') +
+        '<p class="sub">Come with lettuce, tomato, onion &amp; cucumber</p>' +
+        m.sandwiches.map(function (r) { return row(r[0], r[1], r[2]); }).join('') + '</section>' +
+        '<section class="box">' + head('Add on') + m.addons.map(function (r) { return row(r[0], r[1], r[2]); }).join('') + '</section>' +
+      '</div>' +
       '<div class="stack">' +
-        '<section class="sec">' + head('Bagels') + '<p class="sub">Come with cream cheese</p>' + m.bagels.map(function (r) { return row(r[0], r[1]); }).join('') + '</section>' +
+        '<section class="sec">' + head('Bagels') + m.bagels.map(function (r) { return row(r[0], r[1], r[2]); }).join('') + '</section>' +
+        '<section class="sec">' + head('Bagels with spreads') + m.spreads.map(function (r) { return row(r[0], r[1], r[2]); }).join('') + '</section>' +
         '<section class="sec">' + head('Pastries') + m.pastries.map(function (r) { return row(r[0], r[1], r[2]); }).join('') + '</section>' +
+        '<section class="sec">' + head('Oatmeal') + m.oatmeal.map(function (r) { return row(r[0], r[1], r[2]); }).join('') + '</section>' +
       '</div></div>';
   }
   return h;

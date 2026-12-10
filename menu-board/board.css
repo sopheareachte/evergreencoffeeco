@@ -87,3 +87,30 @@ html,body{margin:0;height:100%;background:#2b1712;overflow:hidden;cursor:none}
 .addons.sw{row-gap:10px}
 .addons.sw em{flex-basis:100%;margin:0 0 -2px;font-size:20px;color:var(--price)}
 .addons.sw{column-gap:8px}.addons.sw span{font-size:21px;padding:6px 12px}
+.bread{gap:10px}
+.brow{display:flex;align-items:center;gap:14px}
+.brow em{min-width:150px;line-height:22px}
+.brow em.plus{font-size:30px;letter-spacing:0;color:var(--price);text-align:left}
+.bread .chips span{padding:6px 18px;font-size:27px;line-height:33px}
+.food .sub{margin:-4px 0 6px;font-size:22px;color:var(--price);font-weight:600}
+.food .box{padding:16px 22px 12px}
+.food .box .n,.food .box .p{font-size:26px;line-height:31px}
+.food .box .sh{margin-bottom:8px}
+.bread{gap:8px}
+.bread .chips{align-items:center}
+.bread .plus{font-size:32px;font-weight:700;color:var(--price);margin-left:6px;white-space:nowrap}
+[data-screen=food] .top{align-items:flex-start;margin-bottom:24px}
+[data-screen=food] .top .bar{margin-top:34px}
+.bread .chips{gap:8px}.bread .chips span{padding:6px 14px}
+.bread .chips span.group{padding:6px 22px}
+.group .sep{font-style:normal;margin:0 14px;color:var(--red);opacity:.55;font-weight:400}
+.group .gp{margin-left:18px;color:var(--red)}
+.food .stack{gap:16px}.food .box{padding:12px 22px 8px}.food .box .row{padding:1px 0}.food .box .sh{margin-bottom:4px}.food .box .sh h2{padding:5px 20px 4px;font-size:26px}
+.food .sec .row{padding:1px 0}
+.bread .chips em{margin-right:10px}
+[data-screen=food] .top{align-items:center;margin-bottom:22px}
+[data-screen=food] .top .bar{margin-top:0}
+.food .sec .row{padding:2px 0}
+.n1{grid-column:1 / -1;font-size:31px;line-height:36px;font-weight:600;color:var(--cream)}
+.food .n1{font-size:29px;line-height:34px}
+.food .stack{gap:12px}.food .sh{margin-bottom:8px}
