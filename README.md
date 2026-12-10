@@ -10,6 +10,7 @@ A one-page website for Evergreen Coffee Co. on Evergreen Village Square, San Jos
 | `404.html` | Friendly "page not found" page (GitHub Pages uses it automatically) |
 | `robots.txt`, `sitemap.xml` | Help search engines find and index the site |
 | `assets/` | Logo, favicons and the image shown when the link is shared |
+| `menu-board/` | The three TV menu boards (`tv1.html` hot drinks, `tv2.html` cold drinks, `tv3.html` food). See "TV menu boards" below. |
 | `assets/photos/` | Photos in the town square section, each as small and large WebP plus a JPEG fallback |
 
 ## Put it online with GitHub Pages
@@ -49,3 +50,30 @@ When you change things later:
 - Claim the shop's **Google Business Profile** and add this website address to it. That does more for local search than anything on the page itself.
 - In **Google Search Console**, add the site and submit `sitemap.xml`.
 - If you use a custom domain, add it under Settings → Pages and update `YOUR-SITE-URL` to match.
+
+## TV menu boards
+
+The `menu-board` folder holds the menu for the three 65-inch TVs, side by side from left to right:
+
+| TV | Address (after the site is on GitHub Pages) | Shows |
+| --- | --- | --- |
+| Left | `https://YOUR-SITE-URL/menu-board/tv1.html` | Something hot: espresso drinks, coffee, hot chocolate and tea, add-ons |
+| Middle | `https://YOUR-SITE-URL/menu-board/tv2.html` | Something cold: iced drinks, frapps, smoothies |
+| Right | `https://YOUR-SITE-URL/menu-board/tv3.html` | Something to eat: breakfast sandwiches, sandwiches, bagels, pastries |
+
+**Setting up each LG TV:** open the **Web Browser** app, type the address, and turn on full screen. In the TV settings, turn off the screen saver and any "auto power off" or energy-saving timer so the menu stays on all day.
+
+**Changing prices:** every price for the TVs is in `menu-board/board.js`, in one list near the top. Change it there and upload the file; the TVs reload on their own within 15 minutes. (The website menu in `index.html` and the printed table menu are separate, so update those too.)
+
+**Adding your own photos:** put JPG photos in `menu-board/photos/` with these names, about 1200 pixels wide. Each one replaces its drawing automatically. The two slideshows fade to the next picture every 6 seconds.
+
+| File name | Where it shows |
+| --- | --- |
+| `hot-1.jpg`, `hot-2.jpg`, `hot-3.jpg` | Left TV, bottom right: Café Latte, Mocha, Chai Tea Latte |
+| `cold-slide-1.jpg`, `cold-slide-2.jpg`, `cold-slide-3.jpg` | Middle TV slideshow under the frapps: Iced Vietnamese Coffee, Thai Iced Tea, Cold Brew |
+| `smoothie-1.jpg`, `smoothie-2.jpg` | Middle TV, under the smoothies: Strawberry Banana, Orange Mango |
+| `food-slide-1.jpg`, `food-slide-2.jpg`, `food-slide-3.jpg` | Right TV slideshow: Bacon, Egg & Cheese Croissant, Sausage, Egg & Cheese Bagel, Breakfast Plate |
+
+To change a caption, or add a fourth picture to a slideshow, edit the `PHOTOS` list in `menu-board/board.js`.
+
+The boards are drawn at 1920 x 1080 and scale to fit any TV. They shift by a couple of pixels every 10 minutes so nothing burns into the screen.
