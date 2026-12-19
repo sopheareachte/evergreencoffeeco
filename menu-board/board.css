@@ -114,3 +114,10 @@ html,body{margin:0;height:100%;background:#2b1712;overflow:hidden;cursor:none}
 .n1{grid-column:1 / -1;font-size:31px;line-height:36px;font-weight:600;color:var(--cream)}
 .food .n1{font-size:29px;line-height:34px}
 .food .stack{gap:12px}.food .sh{margin-bottom:8px}
+.food .box .n,.food .box .p{font-size:23px;line-height:28px}
+.food .box .d{font-size:19px;line-height:23px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.pills span{padding:6px 14px;border-radius:999px;background:rgba(245,217,160,.12);border:2px solid rgba(245,217,160,.35);font-size:23px;font-weight:600;white-space:nowrap}
+.pills b{color:var(--price);margin-left:6px}
+.food .box{padding:14px 18px 16px}
+.pills{gap:8px}.pills span{font-size:21px;padding:4px 12px}.pills b{margin-left:4px}

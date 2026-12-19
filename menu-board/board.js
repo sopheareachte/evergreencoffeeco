@@ -78,15 +78,14 @@ var MENU = {
       ['Breakfast Plate', '9.50', 'bacon, egg, tomato, cucumber & avocado \u00b7 no bread']
     ],
     sandwiches: [
-      ['Veggies, Cream Cheese & Avocado', '9.50'],
-      ['Veggie Hummus & Avocado', '9.50'],
-      ['BLT', '9.95', 'mayo, bacon, lettuce, tomato'],
+      ['Veggie CC & Avo', '9.50'],
+      ['Veggie Hummus & Avo', '9.50'],
       ['Tuna', '9.95'],
-      ['Salami & Cheese', '9.95'],
-      ['Pastrami & Cheese', '9.95'],
-      ['Roast Beef & Cheese', '9.95'],
-      ['Turkey Club', '10.95', 'turkey, cheese, bacon'],
-      ['Ham Club', '10.95', 'ham, cheese, bacon'],
+      ['Salami / Pastrami / Roast Beef & Swiss', '9.95'],
+      ['Ham / Turkey & Swiss', '9.50'],
+      ['Ham Club / Turkey Club', '10.95', 'ham or turkey, cheese, bacon'],
+      ['Ham / Turkey Club Avo', '12.00'],
+      ['BLT', '9.95', 'mayo, bacon, lettuce, tomato'],
       ['Nova Lox', '11.00', 'cream cheese, capers, onion, tomato, lox']
     ],
     breads: ['Bagel'],
@@ -94,11 +93,13 @@ var MENU = {
     breadsPlus: ['Croissant', 'Pesto Bagel', 'Jalape\u00f1o Bagel', 'Cheese Bagel', 'Gluten-free Sourdough'],
     breadsPlusPrice: '+1.00',
     addons: [
+      ['Veggie', '+0.95'],
+      ['Cheese', '+1.00'],
+      ['Cream Cheese', '+1.25'],
       ['Avocado', '+1.50'],
-      ['Extra Cheese', '+1.00'],
-      ['Extra Cream Cheese', '+1.25'],
-      ['Extra Ham, Bacon or Turkey', '+3.00'],
-      ['Extra Lox, Pastrami or Roast Beef', '+5.00', '2 oz lox \u00b7 3 oz pastrami \u00b7 3 oz roast beef']
+      ['Ham / Bacon / Turkey', '+3.00'],
+      ['3 oz Pastrami / Roast Beef', '+4.00'],
+      ['2 oz Lox / 4 oz Tuna', '+5.00']
     ],
     bagels: [
       ['Bagel', '2.95', 'plain, sesame, everything or cinnamon raisin'],
@@ -141,7 +142,7 @@ var PHOTOS = {
   foodSlides: [
     [['photos/food-slide-1.jpg', 'art/croissant-sandwich.svg', 'Bacon, Egg & Cheese Croissant'],
      ['photos/food-slide-2.jpg', 'art/bagel-sandwich.svg', 'Sausage, Egg & Cheese Bagel'],
-     ['photos/food-slide-3.jpg', 'art/breakfast-plate.svg', 'Breakfast Plate']]
+     ['photos/food-slide-3.jpg', 'art/bagel-sandwich.svg', 'Nova Lox']]
   ]
 };
 
@@ -212,9 +213,9 @@ function render(screen) {
         '</section>' +
         '<div class="tiles">' + tile(PHOTOS.foodSlides) + '</div></div>' +
       '<div class="stack"><section class="sec">' + head('Deli sandwiches') +
-        '<p class="sub">Come with lettuce, tomato, onion &amp; cucumber</p>' +
+        '<p class="sub">Come with mayo, lettuce, tomato, red onion &amp; cucumber</p>' +
         m.sandwiches.map(function (r) { return row(r[0], r[1], r[2]); }).join('') + '</section>' +
-        '<section class="box">' + head('Add on') + m.addons.map(function (r) { return row(r[0], r[1], r[2]); }).join('') + '</section>' +
+        '<section class="box">' + head('Add on') + '<div class="pills">' + m.addons.map(function (r) { return pill(r[0], r[1]); }).join('') + '</div></section>' +
       '</div>' +
       '<div class="stack">' +
         '<section class="sec">' + head('Bagels') + m.bagels.map(function (r) { return row(r[0], r[1], r[2]); }).join('') + '</section>' +
