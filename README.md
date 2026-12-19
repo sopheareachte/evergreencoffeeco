@@ -70,8 +70,8 @@ The `menu-board` folder holds the menu for the three 65-inch TVs, side by side f
 | File name | Where it shows |
 | --- | --- |
 | `hot-1.jpg`, `hot-2.jpg`, `hot-3.jpg` | Left TV, bottom right: Café Latte, Mocha, Chai Tea Latte |
-| `cold-slide-1.jpg`, `cold-slide-2.jpg`, `cold-slide-3.jpg` | Middle TV slideshow under the frapps: Iced Vietnamese Coffee, Thai Iced Tea, Cold Brew |
-| `smoothie-1.jpg`, `smoothie-2.jpg` | Middle TV, under the smoothies: Strawberry Banana, Orange Mango |
+| `cold-slide-1.jpg`, `cold-slide-2.jpg`, `cold-slide-3.jpg` | Middle TV slideshow under the frapps: Iced Vietnamese Coffee, Thai Iced Tea, Cold Brew (photos added) |
+| `smoothie-1.jpg`, `smoothie-2.jpg` | Middle TV, under the smoothies: Mocha Frapp, Malibu Smoothie (photos added) |
 | `food-slide-1.jpg`, `food-slide-2.jpg`, `food-slide-3.jpg` | Right TV slideshow: Bacon, Egg & Cheese Croissant, Sausage, Egg & Cheese Bagel, Nova Lox (photos added) |
 
 To change a caption, or add a fourth picture to a slideshow, edit the `PHOTOS` list in `menu-board/board.js`.

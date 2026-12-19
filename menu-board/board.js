@@ -136,8 +136,8 @@ var PHOTOS = {
      ['photos/cold-slide-3.jpg', 'art/cold-brew.svg', 'Cold Brew']]
   ],
   smoothies: [
-    [['photos/smoothie-1.jpg', 'art/smoothie.svg', 'Strawberry Banana']],
-    [['photos/smoothie-2.jpg', 'art/orange-mango.svg', 'Orange Mango']]
+    [['photos/smoothie-1.jpg', 'art/smoothie.svg', 'Mocha Frapp']],
+    [['photos/smoothie-2.jpg', 'art/orange-mango.svg', 'Malibu Smoothie']]
   ],
   foodSlides: [
     [['photos/food-slide-1.jpg', 'art/croissant-sandwich.svg', 'Bacon, Egg & Cheese Croissant'],
