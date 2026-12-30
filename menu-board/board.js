@@ -1,5 +1,5 @@
 /* Evergreen Coffee Co. TV menu boards.
-   ALL PRICES LIVE HERE. Change a price once and all three TVs pick it up
+   ALL PRICES LIVE HERE. Change a price once and all four TVs pick it up
    (they reload on their own every 15 minutes). */
 
 var MENU = {
@@ -117,6 +117,17 @@ var MENU = {
     oatmeal: [
       ['Loaded Oatmeal Cup', '6.95', 'milk, banana, raisin, almond, walnut, brown sugar']
     ]
+  },
+  // TV 4 slideshow (tv4.html). Only drinks that are not on TV 1 or TV 2 are here;
+  // the rest take their price from the lists above.
+  drinks: {
+    hotMatchaS: '5.50', hotMatchaM: '6.50',   // Hot Matcha Latte, small and medium
+    matcha: '6.95',                           // Iced Matcha Latte
+    fruitMatcha: '7.75',                      // Strawberry or Mango Matcha Latte
+    dubai: '7.95',                            // Dubai Chocolate Matcha Latte
+    foam: '+1.25',                            // Cream foam
+    refresher: '6.25',                        // Fruit Refresher
+    jelly: '+1.25'                            // Strawberry or Mango Jelly
   }
 };
 
@@ -227,11 +238,36 @@ function render(screen) {
   return h;
 }
 
+/* ---------- TV 4: drink slideshow ---------- */
+function drinkSlides(stage) {
+  function find(list, name) {
+    for (var i = 0; i < list.length; i++) if (list[i][0] === name) return list[i];
+    return [];
+  }
+  var d = MENU.drinks, iced = MENU.cold.iced, mocha = find(MENU.hot.espresso, 'Mexican Mocha');
+  d.mexMochaS = mocha[1]; d.mexMochaM = mocha[2]; d.mexMochaIced = find(iced, 'Mexican Mocha')[1];
+  d.viet = find(iced, 'Vietnamese Coffee')[1]; d.thai = find(iced, 'Thai Iced Tea')[1];
+  d.chai = find(iced, 'Chai Tea Latte')[1]; d.frappe = MENU.cold.frappPrice;
+  var tags = stage.querySelectorAll('[data-price]');
+  for (var i = 0; i < tags.length; i++) {
+    var p = d[tags[i].getAttribute('data-price')];
+    if (p) tags[i].textContent = p;
+  }
+  var boards = stage.querySelectorAll('.board'), cur = 0;
+  setInterval(function () {
+    var next = (cur + 1) % boards.length;
+    for (var k = 0; k < boards.length; k++) boards[k].className = k === cur ? 'board under' : 'board';
+    boards[next].offsetWidth; // start the fade from clear
+    boards[next].className = 'board on';
+    cur = next;
+  }, 1000 * (Number(document.body.getAttribute('data-seconds')) || 30));
+}
+
 /* ---------- start ---------- */
 (function () {
   var screen = document.body.getAttribute('data-screen');
   var stage = document.getElementById('stage');
-  stage.innerHTML = render(screen);
+  if (screen === 'drinks') drinkSlides(stage); else stage.innerHTML = render(screen);
 
   // Slideshows: fade to the next picture every 6 seconds.
   setInterval(function () {

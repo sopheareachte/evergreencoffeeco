@@ -10,7 +10,7 @@ A one-page website for Evergreen Coffee Co. on Evergreen Village Square, San Jos
 | `404.html` | Friendly "page not found" page (GitHub Pages uses it automatically) |
 | `robots.txt`, `sitemap.xml` | Help search engines find and index the site |
 | `assets/` | Logo, favicons and the image shown when the link is shared |
-| `menu-board/` | The three TV menu boards (`tv1.html` hot drinks, `tv2.html` cold drinks, `tv3.html` food). See "TV menu boards" below. |
+| `menu-board/` | The four TV menu boards (`tv1.html` hot drinks, `tv2.html` cold drinks, `tv3.html` food, `tv4.html` drink slideshow). See "TV menu boards" below. |
 | `assets/photos/` | Photos in the town square section, each as small and large WebP plus a JPEG fallback |
 
 ## Put it online with GitHub Pages
@@ -53,17 +53,20 @@ When you change things later:
 
 ## TV menu boards
 
-The `menu-board` folder holds the menu for the three 65-inch TVs, side by side from left to right:
+The `menu-board` folder holds the menu for the TVs. Boards 1 to 3 go side by side from left to right; board 4 is the drink slideshow:
 
 | TV | Address (after the site is on GitHub Pages) | Shows |
 | --- | --- | --- |
 | Left | `https://YOUR-SITE-URL/menu-board/tv1.html` | Something hot: espresso drinks, coffee, hot chocolate and tea, add-ons |
 | Middle | `https://YOUR-SITE-URL/menu-board/tv2.html` | Something cold: iced drinks, frapps, smoothies |
 | Right | `https://YOUR-SITE-URL/menu-board/tv3.html` | Something to eat: breakfast sandwiches, sandwiches, bagels, pastries |
+| Board 4 | `https://YOUR-SITE-URL/menu-board/tv4.html` | Slideshow: Top Drinks, Matcha Series, Fruit Refreshers |
 
 **Setting up each LG TV:** open the **Web Browser** app, type the address, and turn on full screen. In the TV settings, turn off the screen saver and any "auto power off" or energy-saving timer so the menu stays on all day.
 
 **Changing prices:** every price for the TVs is in `menu-board/board.js`, in one list near the top. Change it there and upload the file; the TVs reload on their own within 15 minutes. (The website menu in `index.html` and the printed table menu are separate, so update those too.)
+
+**Board 4 slideshow:** each slide stays up for 30 seconds. To change that, open `menu-board/tv4.html` and edit the number in `data-seconds="30"`. Its prices are in `board.js` too, in the `drinks` list; drinks that are also on boards 1 and 2 share the same price. Its pictures are in `menu-board/drinks/`.
 
 **Adding your own photos:** put JPG photos in `menu-board/photos/` with these names, about 1200 pixels wide. Each one replaces its drawing automatically. The two slideshows fade to the next picture every 6 seconds.
 

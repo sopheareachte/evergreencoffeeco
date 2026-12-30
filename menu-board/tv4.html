@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Menu board 4 · Drink slideshow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500..700;1,9..40,400&display=swap">
+<link rel="stylesheet" href="board.css">
+<style>
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2");font-display:block}
+#stage{display:block;padding:0;overflow:hidden}
+/* the next slide fades in over the current one */
+.board{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;opacity:0;z-index:0}
+.board.under{opacity:1;z-index:1}
+.board.on{opacity:1;z-index:2;transition:opacity 1.8s ease}
+.cup{display:block;width:auto;position:relative;filter:drop-shadow(0 6px 10px rgba(40,18,10,.22))}
+.st{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative}
+.st::before{content:"";position:absolute;left:4%;right:4%;bottom:-12px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(12,5,3,.7),rgba(12,5,3,0))}
+.lab{text-align:center}
+.lab h2{margin:0;font-size:46px;line-height:47px;font-weight:700;letter-spacing:-.025em;color:#fff6e6}
+.lab p{margin:10px 0 0;font-size:34px;line-height:39px;font-weight:600;color:#e9c98c;font-variant-numeric:tabular-nums}
+.foot{border-top:3px solid;padding-top:8px;text-align:center;font-size:30px;line-height:36px;font-weight:600;color:#f7ecd8}
+.step{display:grid;grid-template-columns:424px minmax(0,1fr);column-gap:22px;align-items:stretch}
+.tab{display:flex;align-items:center;padding:0 20px 0 48px;min-height:108px;border-radius:0 54px 54px 0}
+.tab strong{flex:none;margin-right:20px;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:46px;line-height:1;font-weight:700}
+.tab h2{margin:0;font-size:38px;line-height:42px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.opts{display:flex;flex-direction:column;justify-content:center}
+.opts div+div{margin-top:12px}
+.opts div{display:flex}
+.opts span+span{margin-left:12px}
+.opts span{padding:11px 23px 13px;border-radius:999px;font-size:42px;line-height:50px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.plus{color:#f8dfae}
+</style>
+</head>
+<!-- data-seconds: how long each slide stays on the TV -->
+<body data-screen="drinks" data-seconds="30">
+<div id="stage">
+
+<section class="board on" aria-label="Top drinks" style="background: #a32b26">
+  <div style="position: absolute; left: 50%; top: -500px; width: 1700px; height: 1700px; margin-left: -850px; border-radius: 50%; background: #b5352d"></div>
+  <h1 style="position: absolute; left: 0px; top: 18px; width: 1920px; margin: 0; text-align: center; font-family: Caprasimo, 'Cooper Black', Georgia, serif; font-weight: 400; font-size: 262px; line-height: 1; letter-spacing: -0.03em; color: #f8dfae; white-space: nowrap">Top Drinks</h1>
+  <div style="position: absolute; left: 0; right: 0; top: 560px; bottom: 0; background: radial-gradient(90% 160% at 50% 0%, #4a2b20 0%, #3a2119 60%, #301a14 100%)"></div>
+  <div style="position: absolute; left: 30px; right: 30px; top: 270px; height: 372px; display: grid; grid-template-columns: 225fr 225fr 215fr 265fr 205fr 280fr 215fr 230fr; align-items: end">
+    <div class="st"><img class="cup" src="drinks/hot-matcha-latte.webp" alt="Hot matcha latte with latte art" style="height: 188px"></div>
+    <div class="st"><img class="cup" src="drinks/mexican-mocha.webp" alt="Mexican mocha with foam and cocoa" style="height: 228px"></div>
+    <div class="st"><img class="cup" src="drinks/matcha-latte.webp" alt="Iced matcha latte" style="height: 312px"></div>
+    <div class="st"><img class="cup" src="drinks/strawberry-matcha.webp" alt="Iced strawberry matcha latte" style="height: 312px"></div>
+    <div class="st"><img class="cup" src="drinks/matcha-frappe.webp" alt="Matcha frappe with whipped cream" style="height: 368px"></div>
+    <div class="st"><img class="cup" src="drinks/vietnamese-coffee.webp" alt="Vietnamese coffee" style="height: 312px"></div>
+    <div class="st"><img class="cup" src="drinks/thai-tea.webp" alt="Iced Thai tea" style="height: 312px"></div>
+    <div class="st"><img class="cup" src="drinks/chai-tea-latte.webp" alt="Iced chai tea latte" style="height: 312px"></div>
+  </div>
+  <div style="position: absolute; left: 30px; right: 30px; top: 682px; display: grid; grid-template-columns: 225fr 225fr 215fr 265fr 205fr 280fr 215fr 230fr">
+    <div class="lab"><h2>Hot<br>Matcha<br>Latte</h2><p style="font-size: 31px; line-height: 37px">small <span data-price="hotMatchaS">5.50</span><br>medium <span data-price="hotMatchaM">6.50</span></p></div>
+    <div class="lab"><h2>Mexican<br>Mocha</h2><p style="font-size: 31px; line-height: 37px">small <span data-price="mexMochaS">5.50</span><br>medium <span data-price="mexMochaM">6.50</span><br>iced <span data-price="mexMochaIced">7.25</span></p></div>
+    <div class="lab"><h2>Iced<br>Matcha<br>Latte</h2><p><span data-price="matcha">6.95</span></p></div>
+    <div class="lab"><h2>Iced<br>Strawberry<br>Matcha<br>Latte</h2><p><span data-price="fruitMatcha">7.75</span></p></div>
+    <div class="lab"><h2>Matcha<br>Frappe</h2><p><span data-price="frappe">7.95</span></p></div>
+    <div class="lab"><h2>Vietnamese<br>Coffee</h2><p><span data-price="viet">6.95</span></p></div>
+    <div class="lab"><h2>Iced<br>Thai Tea</h2><p><span data-price="thai">6.50</span></p></div>
+    <div class="lab"><h2>Iced Chai<br>Tea Latte</h2><p><span data-price="chai">6.50</span></p></div>
+  </div>
+  <div style="position: absolute; left: 30px; right: 30px; bottom: 26px; display: grid; grid-template-columns: 225fr 225fr 215fr 265fr 205fr 280fr 215fr 230fr"><div class="foot" style="grid-column: span 2; margin: 0 20px; border-color: #b5352d">Hot</div><div class="foot" style="grid-column: span 6; margin: 0 20px; border-color: #b5352d">Iced, 20 oz</div></div>
+</section>
+
+<section class="board" aria-label="Matcha series" style="background: #33561f">
+  <div style="position: absolute; left: 50%; top: -500px; width: 1700px; height: 1700px; margin-left: -850px; border-radius: 50%; background: #41692a"></div>
+  <h1 style="position: absolute; left: 0px; top: 12px; width: 1920px; margin: 0; text-align: center; font-family: Caprasimo, 'Cooper Black', Georgia, serif; font-weight: 400; font-size: 236px; line-height: 1; letter-spacing: -0.03em; color: #d9e59b; white-space: nowrap">Matcha Series</h1>
+  <div style="position: absolute; left: 0; right: 0; top: 560px; bottom: 0; background: radial-gradient(90% 160% at 50% 0%, #4a2b20 0%, #3a2119 60%, #301a14 100%)"></div>
+  <div style="position: absolute; left: 40px; right: 40px; top: 270px; height: 372px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end">
+    <div class="st"><img class="cup" src="drinks/matcha-latte.webp" alt="Matcha latte" style="height: 350px"></div>
+    <div class="st" style="grid-column: span 2"><img class="cup" src="drinks/strawberry-mango-matcha.webp" alt="Strawberry matcha latte and mango matcha latte" style="height: 362px"></div>
+    <div class="st"><img class="cup" src="drinks/dubai-chocolate-matcha.webp" alt="Dubai chocolate matcha latte" style="height: 350px"></div>
+    <div class="st"><img class="cup" src="drinks/foam-vanilla.webp" alt="Matcha latte with vanilla cream foam" style="height: 350px"></div>
+    <div class="st"><img class="cup" src="drinks/foam-matcha.webp" alt="Matcha latte with matcha cream foam" style="height: 350px"></div>
+    <div class="st"><img class="cup" src="drinks/foam-strawberry.webp" alt="Matcha latte with strawberry cream foam" style="height: 350px"></div>
+  </div>
+  <div style="position: absolute; left: 40px; right: 40px; top: 682px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: start">
+    <div class="lab"><h2>Matcha<br>Latte</h2><p><span data-price="matcha">6.95</span></p></div>
+    <div class="lab" style="grid-column: span 2"><h2>Strawberry or Mango<br>Matcha Latte</h2><p><span data-price="fruitMatcha">7.75</span></p></div>
+    <div class="lab"><h2>Dubai<br>Chocolate<br>Matcha<br>Latte</h2><p><span data-price="dubai">7.95</span></p></div>
+    <div class="lab" style="grid-column: span 3; margin-left: 12px; background: #41692a; border-radius: 30px; padding: 18px 0 24px"><p style="margin: 0; font-size: 34px; line-height: 40px; font-weight: 700; color: #fff6e6">Top your matcha latte with</p><div style="display: flex; align-items: center; justify-content: center; margin: 2px 0 14px"><h2 style="font-weight: 700; font-size: 74px; line-height: 88px; letter-spacing: -0.03em; color: #d9e59b; white-space: nowrap">Cream Foam</h2><b style="flex: none; margin-left: 24px; padding: 8px 20px 10px; border-radius: 999px; background: #d9e59b; color: #26400f; font-size: 40px; line-height: 46px; font-weight: 700; letter-spacing: -0.02em"><span data-price="foam">+1.25</span></b></div><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))"><h2 style="font-size: 42px; color: #fff6e6">Vanilla</h2><h2 style="font-size: 42px; color: #fff6e6">Matcha</h2><h2 style="font-size: 42px; color: #fff6e6">Strawberry</h2></div></div>
+  </div>
+  <div class="foot" style="position: absolute; left: 60px; right: 60px; bottom: 26px; border-color: #6d9a3f">Iced, 20 oz</div>
+</section>
+
+<section class="board" aria-label="Fruit refreshers" style="background: #f2a08a">
+  <div style="position: absolute; left: 1010px; top: -140px; width: 1240px; height: 1240px; border-radius: 50%; background: #f7b79b"></div>
+  <h1 style="position: absolute; left: 64px; top: 58px; width: 1100px; margin: 0; text-align: left; font-family: Caprasimo, 'Cooper Black', Georgia, serif; font-weight: 400; font-size: 196px; line-height: 1; letter-spacing: -0.03em; color: #8a221e; white-space: nowrap">Fruit</h1>
+  <h1 style="position: absolute; left: 64px; top: 246px; width: 1100px; margin: 0; text-align: left; font-family: Caprasimo, 'Cooper Black', Georgia, serif; font-weight: 400; font-size: 196px; line-height: 1; letter-spacing: -0.03em; color: #8a221e; white-space: nowrap">Refreshers</h1>
+  <div style="position: absolute; left: 0; right: 0; top: 560px; bottom: 0; background: radial-gradient(90% 160% at 50% 0%, #4a2b20 0%, #3a2119 60%, #301a14 100%)"></div>
+  <div style="position: absolute; left: 0; width: 1180px; top: 592px; bottom: 36px; display: flex; flex-direction: column; justify-content: space-between">
+    <div class="step"><div class="tab" style="background: #b5352d; color: #fff6e6"><strong style="background: #fff6e6; color: #b5352d">1</strong><h2>Choose<br>your tea</h2></div><div class="opts"><div><span style="background: #f8e7c0; color: #3a2119">Black Tea</span><span style="background: #f8e7c0; color: #3a2119">Green Tea</span></div></div></div>
+    <div class="step"><div class="tab" style="background: #b5352d; color: #fff6e6"><strong style="background: #fff6e6; color: #b5352d">2</strong><h2>Pick<br>a flavor</h2></div><div class="opts"><div><span style="background: #f8e7c0; color: #3a2119">Strawberry</span><span style="background: #f8e7c0; color: #3a2119">Passion Fruit</span></div><div><span style="background: #f8e7c0; color: #3a2119">Mango</span><span style="background: #f8e7c0; color: #3a2119">Peach</span><span style="background: #f8e7c0; color: #3a2119">Dragon Fruit</span></div></div></div>
+    <div class="step"><div class="tab" style="background: #b5352d; color: #fff6e6"><strong style="background: #fff6e6; color: #b5352d">3</strong><h2>Add a topping<br><span class="plus" data-price="jelly">+1.25</span></h2></div><div class="opts"><div><span style="background: #f8e7c0; color: #3a2119">Strawberry Jelly</span><span style="background: #f8e7c0; color: #3a2119">Mango Jelly</span></div></div></div>
+  </div>
+  <div class="st" style="position: absolute; right: 30px; bottom: 40px"><img class="cup" src="drinks/fruit-refreshers.webp" alt="A strawberry refresher and a mango refresher over ice" style="height: 962px"></div>
+  <div style="position: absolute; left: 690px; top: 32px; width: 216px; height: 216px; border-radius: 50%; background: #3a2119; color: #f8dfae; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-8deg)"><b style="font-size: 76px; line-height: 76px; font-weight: 700; letter-spacing: -0.03em"><span data-price="refresher">6.25</span></b><span style="font-size: 32px; line-height: 38px; font-weight: 700">20 oz</span></div>
+</section>
+
+</div>
+<script src="board.js"></script>
+</body>
+</html>
