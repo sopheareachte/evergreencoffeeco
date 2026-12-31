@@ -152,9 +152,12 @@ var PHOTOS = {
     [['photos/smoothie-2.jpg', 'art/orange-mango.svg', 'Malibu Smoothie']]
   ],
   foodSlides: [
-    [['photos/food-slide-1.jpg', 'art/croissant-sandwich.svg', 'Bacon, Egg & Cheese Croissant'],
-     ['photos/food-slide-2.jpg', 'art/bagel-sandwich.svg', 'Sausage, Egg & Cheese Bagel'],
-     ['photos/food-slide-3.jpg', 'art/bagel-sandwich.svg', 'Nova Lox']]
+    [['photos/food-slide-1.jpg', 'art/croissant-sandwich.svg', 'Breakfast Plate'],
+     ['photos/food-slide-2.jpg', 'art/bagel-sandwich.svg', 'Egg & Cheese + Meat (Ham)'],
+     ['photos/food-slide-3.jpg', 'art/bagel-sandwich.svg', 'Bacon, Ham & Cheese'],
+     ['photos/food-slide-4.jpg', 'art/bagel-sandwich.svg', 'Nova Lox'],
+     ['photos/food-slide-5.jpg', 'art/bagel-sandwich.svg', 'Pastrami & Swiss'],
+     ['photos/food-slide-6.jpg', 'art/bagel-sandwich.svg', 'Veggie CC & Avo']]
   ]
 };
 
