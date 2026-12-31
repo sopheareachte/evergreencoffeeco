@@ -23,8 +23,10 @@
 .lab h2{margin:0;font-size:46px;line-height:47px;font-weight:700;letter-spacing:-.025em;color:#fff6e6}
 .lab p{margin:10px 0 0;font-size:34px;line-height:39px;font-weight:600;color:#e9c98c;font-variant-numeric:tabular-nums}
 .foot{border-top:3px solid;padding-top:8px;text-align:center;font-size:30px;line-height:36px;font-weight:600;color:#f7ecd8}
-.step{display:grid;grid-template-columns:424px minmax(0,1fr);column-gap:22px;align-items:stretch}
-.tab{display:flex;align-items:center;padding:0 20px 0 48px;min-height:108px;border-radius:0 54px 54px 0}
+.sd::before{display:none}
+.sd .cup{filter:none}
+.step{display:grid;grid-template-columns:408px minmax(0,1fr);column-gap:20px;align-items:stretch}
+.tab{display:flex;align-items:center;padding:0 16px 0 38px;min-height:108px;border-radius:0 54px 54px 0}
 .tab strong{flex:none;margin-right:20px;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:46px;line-height:1;font-weight:700}
 .tab h2{margin:0;font-size:38px;line-height:42px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
 .opts{display:flex;flex-direction:column;justify-content:center;padding:6px 0}
@@ -43,17 +45,17 @@
   <div style="position: absolute; left: 50%; top: -500px; width: 1700px; height: 1700px; margin-left: -850px; border-radius: 50%; background: #b5352d"></div>
   <h1 style="position: absolute; left: 0px; top: 74px; width: 1920px; margin: 0; text-align: center; font-family: Caprasimo, 'Cooper Black', Georgia, serif; font-weight: 400; font-size: 216px; line-height: 1; letter-spacing: -0.03em; color: #f8dfae; white-space: nowrap">Top Drinks</h1>
   <div style="position: absolute; left: 0; right: 0; top: 600px; bottom: 0; background: radial-gradient(90% 160% at 50% 0%, #4a2b20 0%, #3a2119 60%, #301a14 100%)"></div>
-  <div style="position: absolute; left: 30px; right: 30px; top: 310px; height: 372px; display: grid; grid-template-columns: 225fr 225fr 215fr 265fr 205fr 280fr 215fr 230fr; align-items: end">
-    <div class="st"><img class="cup" src="drinks/hot-matcha-latte.webp" alt="Hot matcha latte with latte art" style="height: 188px"></div>
-    <div class="st"><img class="cup" src="drinks/mexican-mocha.webp" alt="Mexican mocha with foam and cocoa" style="height: 228px"></div>
-    <div class="st"><img class="cup" src="drinks/matcha-latte.webp" alt="Iced matcha latte" style="height: 312px"></div>
-    <div class="st"><img class="cup" src="drinks/strawberry-matcha.webp" alt="Iced strawberry matcha latte" style="height: 312px"></div>
-    <div class="st"><img class="cup" src="drinks/matcha-frappe.webp" alt="Matcha frappe with whipped cream" style="height: 368px"></div>
-    <div class="st"><img class="cup" src="drinks/vietnamese-coffee.webp" alt="Vietnamese coffee" style="height: 312px"></div>
-    <div class="st"><img class="cup" src="drinks/thai-tea.webp" alt="Iced Thai tea" style="height: 312px"></div>
-    <div class="st"><img class="cup" src="drinks/chai-tea-latte.webp" alt="Iced chai tea latte" style="height: 312px"></div>
+  <div style="position: absolute; left: 30px; right: 30px; top: 310px; height: 372px; display: grid; grid-template-columns: 215fr 215fr 215fr 265fr 209fr 280fr 224fr 237fr; align-items: end">
+    <div class="st sd"><img src="drinks/hot-matcha-latte-shadow.webp" alt="" style="position: absolute; left: calc(50% - 136.5px); bottom: -45px; width: 388.5px; height: 140px"><img class="cup" src="drinks/hot-matcha-latte.webp" alt="Hot matcha latte with latte art" style="height: 304px"></div>
+    <div class="st sd"><img src="drinks/mexican-mocha-shadow.webp" alt="" style="position: absolute; left: calc(50% - 137px); bottom: -45px; width: 392.5px; height: 141px"><img class="cup" src="drinks/mexican-mocha.webp" alt="Hot Mexican mocha with foam, cinnamon and chocolate" style="height: 312px"></div>
+    <div class="st sd"><img src="drinks/matcha-latte-shadow-small.webp" alt="" style="position: absolute; left: calc(50% - 149.5px); bottom: -45px; width: 422.5px; height: 143.5px"><img class="cup" src="drinks/matcha-latte.webp" alt="Iced matcha latte" style="height: 326px"></div>
+    <div class="st sd"><img src="drinks/strawberry-matcha-shadow-small.webp" alt="" style="position: absolute; left: calc(50% - 151px); bottom: -45px; width: 425.5px; height: 143.5px"><img class="cup" src="drinks/strawberry-matcha.webp" alt="Iced strawberry matcha latte" style="height: 326px"></div>
+    <div class="st sd"><img src="drinks/matcha-frappe-shadow.webp" alt="" style="position: absolute; left: calc(50% - 147px); bottom: -45px; width: 439.5px; height: 153px"><img class="cup" src="drinks/matcha-frappe.webp" alt="Matcha frappe with whipped cream" style="height: 384px"></div>
+    <div class="st sd"><img src="drinks/vietnamese-coffee-shadow-small.webp" alt="" style="position: absolute; left: calc(50% - 153.75px); bottom: -45px; width: 431px; height: 143.5px"><img class="cup" src="drinks/vietnamese-coffee.webp" alt="Vietnamese coffee" style="height: 326px"></div>
+    <div class="st sd"><img src="drinks/thai-tea-shadow.webp" alt="" style="position: absolute; left: calc(50% - 151px); bottom: -45px; width: 425.5px; height: 143.5px"><img class="cup" src="drinks/thai-tea.webp" alt="Iced Thai tea" style="height: 326px"></div>
+    <div class="st sd"><img src="drinks/chai-tea-latte-shadow.webp" alt="" style="position: absolute; left: calc(50% - 155.25px); bottom: -45px; width: 431px; height: 142px"><img class="cup" src="drinks/chai-tea-latte.webp" alt="Iced chai tea latte" style="height: 318px"></div>
   </div>
-  <div style="position: absolute; left: 30px; right: 30px; top: 716px; display: grid; grid-template-columns: 225fr 225fr 215fr 265fr 205fr 280fr 215fr 230fr">
+  <div style="position: absolute; left: 30px; right: 30px; top: 716px; display: grid; grid-template-columns: 215fr 215fr 215fr 265fr 209fr 280fr 224fr 237fr">
     <div class="lab"><h2>Hot<br>Matcha<br>Latte</h2><p style="font-size: 31px; line-height: 37px">small <span data-price="hotMatchaS">5.50</span><br>medium <span data-price="hotMatchaM">6.50</span></p></div>
     <div class="lab"><h2>Mexican<br>Mocha</h2><p style="font-size: 31px; line-height: 37px">small <span data-price="mexMochaS">5.50</span><br>medium <span data-price="mexMochaM">6.50</span><br>iced <span data-price="mexMochaIced">7.25</span></p></div>
     <div class="lab"><h2>Iced<br>Matcha<br>Latte</h2><p><span data-price="matcha">6.95</span></p></div>
@@ -63,7 +65,7 @@
     <div class="lab"><h2>Iced<br>Thai Tea</h2><p><span data-price="thai">6.50</span></p></div>
     <div class="lab"><h2>Iced Chai<br>Tea Latte</h2><p><span data-price="chai">6.50</span></p></div>
   </div>
-  <div style="position: absolute; left: 30px; right: 30px; bottom: 26px; display: grid; grid-template-columns: 225fr 225fr 215fr 265fr 205fr 280fr 215fr 230fr"><div class="foot" style="grid-column: span 2; margin: 0 20px; border-color: #b5352d">Hot</div><div class="foot" style="grid-column: span 6; margin: 0 20px; border-color: #b5352d">Iced, 20 oz</div></div>
+  <div style="position: absolute; left: 30px; right: 30px; bottom: 26px; display: grid; grid-template-columns: 215fr 215fr 215fr 265fr 209fr 280fr 224fr 237fr"><div class="foot" style="grid-column: span 2; margin: 0 20px; border-color: #b5352d">Hot</div><div class="foot" style="grid-column: span 6; margin: 0 20px; border-color: #b5352d">Iced, 20 oz</div></div>
 </section>
 
 <section class="board" aria-label="Matcha series" style="background: #33561f">
@@ -71,18 +73,19 @@
   <h1 style="position: absolute; left: 0px; top: 72px; width: 1920px; margin: 0; text-align: center; font-family: Caprasimo, 'Cooper Black', Georgia, serif; font-weight: 400; font-size: 200px; line-height: 1; letter-spacing: -0.03em; color: #d9e59b; white-space: nowrap">Matcha Series</h1>
   <div style="position: absolute; left: 0; right: 0; top: 600px; bottom: 0; background: radial-gradient(90% 160% at 50% 0%, #4a2b20 0%, #3a2119 60%, #301a14 100%)"></div>
   <div style="position: absolute; left: 40px; right: 40px; top: 310px; height: 372px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end">
-    <div class="st"><img class="cup" src="drinks/matcha-latte.webp" alt="Matcha latte" style="height: 350px"></div>
-    <div class="st" style="grid-column: span 2"><img class="cup" src="drinks/strawberry-mango-matcha.webp" alt="Strawberry matcha latte and mango matcha latte" style="height: 362px"></div>
-    <div class="st"><img class="cup" src="drinks/dubai-chocolate-matcha.webp" alt="Dubai chocolate matcha latte" style="height: 350px"></div>
-    <div class="st"><img class="cup" src="drinks/foam-vanilla.webp" alt="Matcha latte with vanilla cream foam" style="height: 350px"></div>
-    <div class="st"><img class="cup" src="drinks/foam-matcha.webp" alt="Matcha latte with matcha cream foam" style="height: 350px"></div>
-    <div class="st"><img class="cup" src="drinks/foam-strawberry.webp" alt="Matcha latte with strawberry cream foam" style="height: 350px"></div>
+    <div class="st sd"><img src="drinks/matcha-latte-shadow.webp" alt="" style="position: absolute; left: calc(50% - 162.25px); bottom: -45px; width: 463.5px; height: 150px"><img class="cup" src="drinks/matcha-latte.webp" alt="Iced matcha latte" style="height: 366px"></div>
+    <div class="st sd"><img src="drinks/strawberry-matcha-shadow.webp" alt="" style="position: absolute; left: calc(50% - 164px); bottom: -45px; width: 467px; height: 150px"><img class="cup" src="drinks/strawberry-matcha.webp" alt="Iced strawberry matcha latte" style="height: 366px"></div>
+    <div class="st sd"><img src="drinks/mango-matcha-shadow.webp" alt="" style="position: absolute; left: calc(50% - 163.75px); bottom: -45px; width: 466.5px; height: 150px"><img class="cup" src="drinks/mango-matcha.webp" alt="Iced mango matcha latte" style="height: 366px"></div>
+    <div class="st sd"><img src="drinks/dubai-chocolate-matcha-shadow.webp" alt="" style="position: absolute; left: calc(50% - 163.75px); bottom: -45px; width: 466.5px; height: 150px"><img class="cup" src="drinks/dubai-chocolate-matcha.webp" alt="Iced Dubai chocolate matcha latte" style="height: 366px"></div>
+    <div class="st sd"><img src="drinks/matcha-taro-foam-shadow.webp" alt="" style="position: absolute; left: calc(50% - 166.25px); bottom: -45px; width: 471.5px; height: 150px"><img class="cup" src="drinks/matcha-taro-foam.webp" alt="Matcha latte with taro cream foam" style="height: 366px"></div>
+    <div class="st sd"><img src="drinks/matcha-strawberry-foam-shadow.webp" alt="" style="position: absolute; left: calc(50% - 167.25px); bottom: -45px; width: 473.5px; height: 150px"><img class="cup" src="drinks/matcha-strawberry-foam.webp" alt="Matcha latte with strawberry cream foam and dried strawberry" style="height: 366px"></div>
+    <div class="st sd"><img src="drinks/matcha-vanilla-foam-shadow.webp" alt="" style="position: absolute; left: calc(50% - 168.75px); bottom: -45px; width: 476.5px; height: 150px"><img class="cup" src="drinks/matcha-vanilla-foam.webp" alt="Matcha latte with vanilla cream foam" style="height: 366px"></div>
   </div>
   <div style="position: absolute; left: 40px; right: 40px; top: 716px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: start">
     <div class="lab"><h2>Matcha<br>Latte</h2><p><span data-price="matcha">6.95</span></p></div>
     <div class="lab" style="grid-column: span 2"><h2>Strawberry or Mango<br>Matcha Latte</h2><p><span data-price="fruitMatcha">7.75</span></p></div>
     <div class="lab"><h2>Dubai<br>Chocolate<br>Matcha<br>Latte</h2><p><span data-price="dubai">7.95</span></p></div>
-    <div class="lab" style="grid-column: span 3; margin-left: 12px; background: #41692a; border-radius: 30px; padding: 18px 0 24px"><p style="margin: 0; font-size: 34px; line-height: 40px; font-weight: 700; color: #fff6e6">Top your matcha latte with</p><div style="display: flex; align-items: center; justify-content: center; margin: 2px 0 14px"><h2 style="font-weight: 700; font-size: 74px; line-height: 88px; letter-spacing: -0.03em; color: #d9e59b; white-space: nowrap">Cream Foam</h2><b style="flex: none; margin-left: 24px; padding: 8px 20px 10px; border-radius: 999px; background: #d9e59b; color: #26400f; font-size: 40px; line-height: 46px; font-weight: 700; letter-spacing: -0.02em"><span data-price="foam">+1.25</span></b></div><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))"><h2 style="font-size: 42px; color: #fff6e6">Vanilla</h2><h2 style="font-size: 42px; color: #fff6e6">Matcha</h2><h2 style="font-size: 42px; color: #fff6e6">Strawberry</h2></div></div>
+    <div class="lab" style="grid-column: span 3; margin-left: 12px; background: #41692a; border-radius: 30px; padding: 18px 0 24px"><p style="margin: 0; font-size: 34px; line-height: 40px; font-weight: 700; color: #fff6e6">Top your matcha latte with</p><div style="display: flex; align-items: center; justify-content: center; margin: 2px 0 14px"><h2 style="font-weight: 700; font-size: 74px; line-height: 88px; letter-spacing: -0.03em; color: #d9e59b; white-space: nowrap">Cream Foam</h2><b style="flex: none; margin-left: 24px; padding: 8px 20px 10px; border-radius: 999px; background: #d9e59b; color: #26400f; font-size: 40px; line-height: 46px; font-weight: 700; letter-spacing: -0.02em"><span data-price="foam">+1.25</span></b></div><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))"><h2 style="font-size: 42px; color: #fff6e6">Taro</h2><h2 style="font-size: 42px; color: #fff6e6">Strawberry</h2><h2 style="font-size: 42px; color: #fff6e6">Vanilla</h2></div></div>
   </div>
   <div class="foot" style="position: absolute; left: 60px; right: 60px; bottom: 26px; border-color: #6d9a3f">Iced, 20 oz</div>
 </section>
@@ -97,8 +100,9 @@
     <div class="step"><div class="tab" style="background: #b5352d; color: #fff6e6"><strong style="background: #fff6e6; color: #b5352d">1</strong><h2>Pick<br>a flavor</h2></div><div class="opts"><div><span style="background: #f8e7c0; color: #3a2119">Lychee</span><span style="background: #f8e7c0; color: #3a2119">Strawberry</span><span style="background: #f8e7c0; color: #3a2119">Mango</span></div><div><span style="background: #f8e7c0; color: #3a2119">Peach</span><span style="background: #f8e7c0; color: #3a2119">Passion Fruit</span><span style="background: #f8e7c0; color: #3a2119">Dragon Fruit</span></div></div></div>
     <div class="step"><div class="tab" style="background: #b5352d; color: #fff6e6"><strong style="background: #fff6e6; color: #b5352d">2</strong><h2>Add a topping<br><span class="plus" data-price="jelly">+1.25</span></h2></div><div class="opts"><div><span style="background: #f8e7c0; color: #3a2119">Rainbow Jelly</span></div></div></div>
   </div>
-  <div class="st" style="position: absolute; right: 30px; bottom: 40px"><img class="cup" src="drinks/fruit-refreshers.webp" alt="A strawberry refresher and a mango refresher over ice" style="height: 916px"></div>
-  <div style="position: absolute; left: 660px; top: 84px; width: 200px; height: 200px; border-radius: 50%; background: #3a2119; color: #f8dfae; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-8deg)"><b style="font-size: 70px; line-height: 70px; font-weight: 700; letter-spacing: -0.03em"><span data-price="refresher">6.25</span></b><span style="font-size: 30px; line-height: 36px; font-weight: 700">20 oz</span></div>
+  <div style="position: absolute; left: 1426px; bottom: 172px"><div class="st sd"><img src="drinks/mango-refresher-shadow.webp" alt="" style="position: absolute; left: calc(50% - 287px); bottom: -45px; width: 852.5px; height: 211px"><img class="cup" src="drinks/mango-refresher.webp" alt="Iced mango refresher with small mango slices in the ice" style="height: 734px"></div></div>
+  <div style="position: absolute; left: 1116px; bottom: 40px"><div class="st sd"><img src="drinks/strawberry-refresher-shadow.webp" alt="" style="position: absolute; left: calc(50% - 303.25px); bottom: -45px; width: 904px; height: 219px"><img class="cup" src="drinks/strawberry-refresher.webp" alt="Iced strawberry refresher with small strawberry slices in the ice" style="height: 784px"></div></div>
+  <div style="position: absolute; left: 650px; top: 62px; width: 200px; height: 200px; border-radius: 50%; background: #3a2119; color: #f8dfae; display: flex; flex-direction: column; align-items: center; justify-content: center"><b style="font-size: 70px; line-height: 70px; font-weight: 700; letter-spacing: -0.03em"><span data-price="refresher">6.25</span></b><span style="font-size: 30px; line-height: 36px; font-weight: 700">20 oz</span></div>
 </section>
 
 <section class="board" aria-label="Vietnamese coffee series" style="background: #4b3259">
@@ -106,10 +110,10 @@
   <h1 style="position: absolute; left: 0px; top: 88px; width: 1920px; margin: 0; text-align: center; font-family: Caprasimo, 'Cooper Black', Georgia, serif; font-weight: 400; font-size: 148px; line-height: 1; letter-spacing: -0.03em; color: #e9d6f0; white-space: nowrap">Vietnamese Coffee Series</h1>
   <div style="position: absolute; left: 0; right: 0; top: 600px; bottom: 0; background: radial-gradient(90% 160% at 50% 0%, #4a2b20 0%, #3a2119 60%, #301a14 100%)"></div>
   <div style="position: absolute; left: 40px; right: 40px; top: 262px; height: 420px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end">
-    <div class="st"><img class="cup" src="drinks/vietnamese-coffee.webp" alt="Vietnamese coffee over ice" style="height: 404px"></div>
-    <div class="st"><img class="cup" src="drinks/vietnamese-taro-cream.webp" alt="Vietnamese coffee topped with taro cream" style="height: 404px"></div>
-    <div class="st"><img class="cup" src="drinks/vietnamese-strawberry-cream.webp" alt="Vietnamese coffee topped with strawberry cream" style="height: 404px"></div>
-    <div class="st"><img class="cup" src="drinks/vietnamese-vanilla-cream.webp" alt="Vietnamese coffee topped with vanilla cream" style="height: 404px"></div>
+    <div class="st sd"><img src="drinks/vietnamese-coffee-shadow.webp" alt="" style="position: absolute; left: calc(50% - 180.5px); bottom: -45px; width: 515px; height: 156.5px"><img class="cup" src="drinks/vietnamese-coffee.webp" alt="Iced Vietnamese coffee" style="height: 406px"></div>
+    <div class="st sd"><img src="drinks/taro-cream-coffee-shadow.webp" alt="" style="position: absolute; left: calc(50% - 177.75px); bottom: -45px; width: 509.5px; height: 156.5px"><img class="cup" src="drinks/taro-cream-coffee.webp" alt="Vietnamese coffee topped with taro cream" style="height: 406px"></div>
+    <div class="st sd"><img src="drinks/strawberry-cream-coffee-shadow.webp" alt="" style="position: absolute; left: calc(50% - 177.25px); bottom: -45px; width: 508.5px; height: 156.5px"><img class="cup" src="drinks/strawberry-cream-coffee.webp" alt="Vietnamese coffee topped with strawberry cream and strawberry pieces" style="height: 406px"></div>
+    <div class="st sd"><img src="drinks/vanilla-cream-coffee-shadow.webp" alt="" style="position: absolute; left: calc(50% - 177.5px); bottom: -45px; width: 509px; height: 156.5px"><img class="cup" src="drinks/vanilla-cream-coffee.webp" alt="Vietnamese coffee topped with vanilla cream" style="height: 406px"></div>
   </div>
   <div style="position: absolute; left: 40px; right: 40px; top: 716px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start">
     <div class="lab" style="padding-top: 22px"><h2 style="font-size: 54px; line-height: 58px">Vietnamese<br>Coffee</h2><p style="font-size: 40px; line-height: 46px"><span data-price="viet">6.95</span></p></div>

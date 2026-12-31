@@ -47,7 +47,7 @@ var MENU = {
       ['White Mocha', '7.25'],
       ['Mexican Mocha', '7.25'],
       ['Chai Tea Latte', '6.50'],
-      ['Cold Brew', '4.50'],
+      ['Cold Brew', '4.95'],
       ['Vietnamese Coffee', '6.95'],
       ['Iced Coffee', '4.50'],
       ['Iced Tea', '3.95'],
@@ -177,8 +177,11 @@ function rowSML(r) {
 function head(title, right) {
   return '<div class="sh"><h2>' + esc(title) + '</h2>' + (right || '') + '</div>';
 }
+// One pill with the name, the size and (when every drink costs the same) the price.
+function headAll(title, size, price) {
+  return '<div class="sh all"><h2>' + esc(title) + '<span class="sz">' + esc(size) + '</span>' + (price ? '<span class="pr">' + esc(price) + '</span>' : '') + '</h2></div>';
+}
 var SIZES = '<div class="sizes"><b>S</b><b>M</b><b>L</b></div>';
-function each(price, size) { return '<div class="each"><small>' + size + '</small>' + price + '</div>'; }
 function pill(name, price) { return '<span>' + esc(name) + (price ? ' <b>' + esc(price) + '</b>' : '') + '</span>'; }
 function tile(spots) {
   return spots.map(function (slides) {
@@ -207,11 +210,11 @@ function render(screen) {
       '</div></div>';
   } else if (screen === 'cold') {
     h += '<div class="grid cold">' +
-      '<section class="sec roomy">' + head('Iced', each('', '20 oz')) + m.iced.map(function (r) { return row(r[0], r[1]); }).join('') + '</section>' +
-      '<div class="stack"><section class="sec roomy">' + head('Frapps', each(m.frappPrice, '20 oz')) +
+      '<section class="sec roomy">' + headAll('Iced', '20 oz') + m.iced.map(function (r) { return row(r[0], r[1]); }).join('') + '</section>' +
+      '<div class="stack"><section class="sec roomy">' + headAll('Frapps', '20 oz', m.frappPrice) +
         '<div class="list2">' + m.frapps.map(function (n) { return '<span>' + esc(n) + '</span>'; }).join('') + '</div></section>' +
         '<div class="tiles">' + tile(PHOTOS.coldSlides) + '</div></div>' +
-      '<div class="stack"><section class="sec">' + head('Smoothies', each(m.smoothiePrice, '20 oz')) +
+      '<div class="stack"><section class="sec">' + headAll('Smoothies', '20 oz', m.smoothiePrice) +
         m.smoothies.map(function (r, i) {
           return '<div class="row num"><span class="no">' + (i + 1) + '</span><span class="n">' + esc(r[0]) + '</span>' +
                  (r[1] ? '<span class="d">' + esc(r[1]) + '</span>' : '') + '</div>';
