@@ -81,7 +81,7 @@ var MENU = {
       ['Veggie CC & Avo', '9.50'],
       ['Veggie Hummus & Avo', '9.50'],
       ['Tuna', '9.95'],
-      ['Salami / Pastrami / Roast Beef & Swiss', '9.95'],
+      [['Salami / Pastrami /', 'Roast Beef & Swiss'], '9.95'],
       ['Ham / Turkey & Swiss', '9.50'],
       ['Ham Club / Turkey Club', '10.95', 'ham or turkey, cheese, bacon'],
       ['Ham / Turkey Club Avo', '12.00'],
@@ -230,7 +230,7 @@ function render(screen) {
       '<div class="stack"><section class="sec">' + head('Deli sandwiches') +
         '<p class="sub">Come with mayo, lettuce, tomato, red onion &amp; cucumber</p>' +
         m.sandwiches.map(function (r) { return row(r[0], r[1], r[2]); }).join('') + '</section>' +
-        '<section class="box">' + head('Add on') + '<div class="pills">' + m.addons.map(function (r) { return pill(r[0], r[1]); }).join('') + '</div></section>' +
+        '<section class="box"><div class="pills"><h2>Add on</h2>' + m.addons.map(function (r) { return pill(r[0], r[1]); }).join('') + '</div></section>' +
       '</div>' +
       '<div class="stack">' +
         '<section class="sec">' + head('Bagels') + m.bagels.map(function (r) { return row(r[0], r[1], r[2]); }).join('') + '</section>' +

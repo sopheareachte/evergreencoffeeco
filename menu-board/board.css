@@ -5,7 +5,7 @@
 }
 html,body{margin:0;height:100%;background:#2b1712;overflow:hidden;cursor:none}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;box-sizing:border-box;
-  padding:44px 60px 48px;display:flex;flex-direction:column;
+  padding:32px 60px 34px;display:flex;flex-direction:column;
   background:radial-gradient(120% 90% at 50% 30%,var(--bg2) 0%,var(--bg) 62%,#301a14 100%);
   color:var(--cream);font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 
@@ -124,3 +124,36 @@ html,body{margin:0;height:100%;background:#2b1712;overflow:hidden;cursor:none}
 .pills b{color:var(--price);margin-left:6px}
 .food .box{padding:14px 18px 16px}
 .pills{gap:8px}.pills span{font-size:21px;padding:4px 12px}.pills b{margin-left:4px}
+
+/* ---- bigger menu items (all three menu boards) ---- */
+.top{margin-bottom:18px;min-height:72px}
+.bar{padding:10px 48px 10px 60px}
+.sh{margin-bottom:8px}
+.n,.p,.n1,.list2 span{font-size:38px;line-height:42px}
+.n::after{transform:translateY(-9px)}
+.d{font-size:25px;line-height:27px;margin-top:-2px}
+.row,.box .row{padding:3px 0}
+.row.sml{grid-template-columns:minmax(0,1fr) repeat(3,104px)}
+.sizes{grid-template-columns:repeat(3,104px)}
+.note{margin-top:4px;font-size:25px}
+.hot .stack{gap:22px}.hot .box{padding:16px 26px 12px}
+.grid.cold{grid-template-columns:612px minmax(0,1fr) 540px;column-gap:50px}
+.cold .roomy .row{padding:10px 0}.cold .roomy .row:nth-child(2){padding-top:3px}
+.cold .roomy .list2 span{padding:2px 0}
+.list2{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+.cold .stack{gap:22px}
+.no{font-size:30px;line-height:42px}
+.row.num{grid-template-columns:48px minmax(0,1fr)}
+.cold .addons{margin-top:10px}.cold .addons span{font-size:27px;padding:6px 18px}
+.grid.food{grid-template-columns:576px 624px minmax(0,1fr);column-gap:36px}
+[data-screen=food] .top{margin-bottom:14px}
+.food .n,.food .p,.food .n1{font-size:34px;line-height:39px}
+.food .n::after{min-width:12px}
+.food .d{font-size:23px;line-height:25px}
+.food .sh{margin-bottom:5px}
+.food .sh h2{padding:6px 24px 5px}
+.food .sub{font-size:22px;margin:0 0 4px;white-space:nowrap}
+.food .pills{margin:0}.food .pills span{font-size:25px;line-height:32px;padding:5px 14px}
+.pills h2{margin:0 6px 0 0;padding:6px 20px 5px;border-radius:999px;background:var(--pill);color:var(--red2);font-size:26px;line-height:33px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.food .box{padding:16px 16px 18px}
+.food .stack{gap:16px}
