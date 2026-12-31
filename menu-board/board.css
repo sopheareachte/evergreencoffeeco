@@ -164,3 +164,6 @@ html,body{margin:0;height:100%;background:#2b1712;overflow:hidden;cursor:none}
 .food .pills span{font-size:21px;line-height:26px;padding:4px 11px}
 .food .pills h2{font-size:22px;line-height:28px;padding:5px 16px 4px;margin-right:4px}
 .food .box{padding:12px 14px 13px}
+
+/* reminder shown for 20 seconds on a TV that is not in full screen yet */
+.tip{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9;padding:14px 30px;border-radius:999px;background:rgba(20,10,7,.92);color:#f7ecd8;font:600 28px/36px "DM Sans","Helvetica Neue",Arial,sans-serif;white-space:nowrap}

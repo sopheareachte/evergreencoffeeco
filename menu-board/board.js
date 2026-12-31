@@ -246,7 +246,7 @@ function render(screen) {
 }
 
 /* ---------- TV 4: drink slideshow ---------- */
-function drinkSlides(stage) {
+function drinkPrices(stage) {
   function find(list, name) {
     for (var i = 0; i < list.length; i++) if (list[i][0] === name) return list[i];
     return [];
@@ -260,6 +260,9 @@ function drinkSlides(stage) {
     var p = d[tags[i].getAttribute('data-price')];
     if (p) tags[i].textContent = p;
   }
+}
+function drinkSlides(stage) {
+  drinkPrices(stage);
   var boards = stage.querySelectorAll('.board'), cur = 0;
   setInterval(function () {
     var next = (cur + 1) % boards.length;
@@ -289,35 +292,72 @@ function drinkSlides(stage) {
   }, 6000);
 
   // Use your photo when it exists, otherwise keep the drawing.
-  var imgs = stage.querySelectorAll('img[data-photo]');
-  for (var i = 0; i < imgs.length; i++) {
-    (function (img) {
-      var probe = new Image();
-      probe.onload = function () { img.src = img.getAttribute('data-photo'); img.className = 'photo'; };
-      probe.src = img.getAttribute('data-photo');
-    })(imgs[i]);
+  function photos() {
+    var imgs = stage.querySelectorAll('img[data-photo]');
+    for (var i = 0; i < imgs.length; i++) {
+      (function (img) {
+        var probe = new Image();
+        probe.onload = function () { img.src = img.getAttribute('data-photo'); img.className = 'photo'; };
+        probe.src = img.getAttribute('data-photo');
+      })(imgs[i]);
+    }
   }
+  photos();
 
   // Scale the 1920 x 1080 board to fill the TV, whatever the browser size.
   var shift = 0;
   function fit() {
-    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-    var dx = (window.innerWidth - 1920 * s) / 2, dy = (window.innerHeight - 1080 * s) / 2;
+    var w = window.innerWidth / 1920, h = window.innerHeight / 1080, s = Math.min(w, h);
+    // The LG browser keeps a thin bar at the top, so the page is a few pixels short.
+    // Fill the screen anyway (under 4% stretch) instead of leaving gaps at the sides.
+    if (Math.max(w, h) / s > 1.04) w = h = s;
+    var dx = (window.innerWidth - 1920 * w) / 2, dy = (window.innerHeight - 1080 * h) / 2;
     var o = [[0, 0], [2, 1], [1, 2], [-1, 1], [-2, -1]][shift % 5]; // tiny drift so nothing burns in
-    stage.style.transform = 'translate(' + (dx + o[0]) + 'px,' + (dy + o[1]) + 'px) scale(' + s + ')';
+    stage.style.transform = 'translate(' + (dx + o[0]) + 'px,' + (dy + o[1]) + 'px) scale(' + w + ',' + h + ')';
   }
   fit();
   window.addEventListener('resize', fit);
   setInterval(function () { shift++; fit(); }, 10 * 60 * 1000);
 
-  // Reload every 15 minutes to pick up price changes, but only if the site is reachable.
-  setInterval(function () {
+  // Full screen: press OK (or click) once. This also removes the LG browser's thin grey bar.
+  var root = document.documentElement, go = root.requestFullscreen || root.webkitRequestFullscreen;
+  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function goFull() {
+    if (!go || isFull()) return;
+    try { var p = go.call(root); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+  document.addEventListener('click', goFull);
+  document.addEventListener('keydown', function (e) { if (e.keyCode === 13) goFull(); });
+  if (go && /web0s|webos|netcast|smarttv|smart-tv/i.test(navigator.userAgent)) {
+    var tip = document.createElement('div');
+    tip.className = 'tip'; tip.textContent = 'Press OK on the remote for full screen';
+    document.body.appendChild(tip);
+    var hide = function () { if (tip.parentNode) tip.parentNode.removeChild(tip); };
+    setTimeout(hide, 20000);
+    document.addEventListener('fullscreenchange', hide);
+    document.addEventListener('webkitfullscreenchange', hide);
+  }
+
+  // Every 15 minutes, look for changes. New prices or photo names go in right away and the
+  // TV stays in full screen. The page only reloads when the design files changed.
+  var MARK = '/* ---------- ' + 'rendering ---------- */', files = ['board.js', 'board.css', location.pathname], last = {};
+  function read(f, done) {
     var x = new XMLHttpRequest();
-    x.open('GET', 'board.js?check=' + Date.now(), true);
-    x.onload = function () {
-      if (x.status !== 200) return;
-      if (screen === 'drinks') stage.setAttribute('data-reload', '1'); else location.reload();
-    };
+    x.open('GET', f + '?check=' + Date.now(), true);
+    x.onload = function () { if (x.status === 200) done(x.responseText); };
     x.send();
-  }, 15 * 60 * 1000);
+  }
+  function changed(f, text) {
+    var old = last[f]; last[f] = text;
+    if (old === undefined || old === text) return;
+    var a = old.split(MARK), b = text.split(MARK);
+    if (f === 'board.js' && a.length === 2 && b.length === 2 && a[1] === b[1]) {
+      try { var n = new Function(b[0] + '\nreturn [MENU, PHOTOS];')(); MENU = n[0]; PHOTOS = n[1]; } catch (e) { return; }
+      if (screen === 'drinks') drinkPrices(stage); else { stage.innerHTML = render(screen); photos(); }
+    } else if (screen === 'drinks') stage.setAttribute('data-reload', '1');
+    else location.reload();
+  }
+  function check() { files.forEach(function (f) { read(f, function (t) { changed(f, t); }); }); }
+  check();
+  setInterval(check, 15 * 60 * 1000);
 })();
