@@ -157,3 +157,10 @@ html,body{margin:0;height:100%;background:#2b1712;overflow:hidden;cursor:none}
 .pills h2{margin:0 6px 0 0;padding:6px 20px 5px;border-radius:999px;background:var(--pill);color:var(--red2);font-size:26px;line-height:33px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
 .food .box{padding:16px 16px 18px}
 .food .stack{gap:16px}
+/* food board: more air between omelettes and sandwiches; smaller add-ons and photo make the room */
+.food .stack:nth-child(1) .row{padding:9px 0}
+.food .stack:nth-child(2) .sec .row{padding:7.8px 0}
+.food .pills{gap:8px 7px}
+.food .pills span{font-size:21px;line-height:26px;padding:4px 11px}
+.food .pills h2{font-size:22px;line-height:28px;padding:5px 16px 4px;margin-right:4px}
+.food .box{padding:12px 14px 13px}

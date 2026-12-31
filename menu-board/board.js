@@ -26,8 +26,8 @@ var MENU = {
     coffee: [
       ['House Coffee', '3.00', '3.25', '3.50'],
       ['Café au Lait', '3.95', '4.25', '4.50'],
-      ['Hot Chocolate', '4.50', '4.95', '5.75'],
-      ['Kids Hot Chocolate', '3.95'],
+      ['Hot Chocolate', '4.95', '5.95', '6.50'],
+      ['Kids Hot Chocolate', '4.50'],
       ['Hot Tea', '3.00']
     ],
     extras: [
@@ -96,8 +96,8 @@ var MENU = {
       ['Veggie', '+0.95'],
       ['Cheese', '+1.00'],
       ['Cream Cheese', '+1.25'],
-      ['Avocado', '+1.50'],
       ['Ham / Bacon / Turkey', '+3.00'],
+      ['Avocado', '+1.50'],
       ['3 oz Pastrami / Roast Beef', '+4.00'],
       ['2 oz Lox / 4 oz Tuna', '+5.00']
     ],
@@ -112,7 +112,7 @@ var MENU = {
     ],
     pastries: [
       ['Donut', '2.50'], ['Muffin / Loaf Cake', '3.50'], ['Banana Bread', '3.95'], ['Almond Croissant', '4.25'],
-      [['Chocolate Croissant /', 'Spinach Feta / Danish'], '4.95'], ['Coffee Cake', '5.25']
+      [['Chocolate Croissant /', 'Spinach Feta / Danish'], '4.95'], ['Coffee Cake', '4.95']
     ],
     oatmeal: [
       ['Loaded Oatmeal Cup', '6.95', 'milk, banana, raisin, almond, walnut, brown sugar']
