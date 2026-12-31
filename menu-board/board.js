@@ -127,7 +127,8 @@ var MENU = {
     dubai: '7.95',                            // Dubai Chocolate Matcha Latte
     foam: '+1.25',                            // Cream foam
     refresher: '6.25',                        // Fruit Refresher
-    jelly: '+1.25'                            // Strawberry or Mango Jelly
+    jelly: '+1.25',                           // Rainbow Jelly
+    cream: '+1.25'                            // Taro, Strawberry or Vanilla Cream on Vietnamese Coffee
   }
 };
 
@@ -260,6 +261,8 @@ function drinkSlides(stage) {
     boards[next].offsetWidth; // start the fade from clear
     boards[next].className = 'board on';
     cur = next;
+    // New prices are waiting: reload once the first slide is back, so the show never jumps.
+    if (cur === 0 && stage.getAttribute('data-reload')) setTimeout(function () { location.reload(); }, 2500);
   }, 1000 * (Number(document.body.getAttribute('data-seconds')) || 30));
 }
 
@@ -305,7 +308,10 @@ function drinkSlides(stage) {
   setInterval(function () {
     var x = new XMLHttpRequest();
     x.open('GET', 'board.js?check=' + Date.now(), true);
-    x.onload = function () { if (x.status === 200) location.reload(); };
+    x.onload = function () {
+      if (x.status !== 200) return;
+      if (screen === 'drinks') stage.setAttribute('data-reload', '1'); else location.reload();
+    };
     x.send();
   }, 15 * 60 * 1000);
 })();

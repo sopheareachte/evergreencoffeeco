@@ -60,7 +60,7 @@ The `menu-board` folder holds the menu for the TVs. Boards 1 to 3 go side by sid
 | Left | `https://YOUR-SITE-URL/menu-board/tv1.html` | Something hot: espresso drinks, coffee, hot chocolate and tea, add-ons |
 | Middle | `https://YOUR-SITE-URL/menu-board/tv2.html` | Something cold: iced drinks, frapps, smoothies |
 | Right | `https://YOUR-SITE-URL/menu-board/tv3.html` | Something to eat: breakfast sandwiches, sandwiches, bagels, pastries |
-| Board 4 | `https://YOUR-SITE-URL/menu-board/tv4.html` | Slideshow: Top Drinks, Matcha Series, Fruit Refreshers |
+| Board 4 | `https://YOUR-SITE-URL/menu-board/tv4.html` | Slideshow: Top Drinks, Matcha Series, Fruit Refreshers, Vietnamese Coffee Series |
 
 **Setting up each LG TV:** open the **Web Browser** app, type the address, and turn on full screen. In the TV settings, turn off the screen saver and any "auto power off" or energy-saving timer so the menu stays on all day.
 
