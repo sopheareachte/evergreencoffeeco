@@ -75,7 +75,7 @@ The `menu-board` folder holds the menu for the TVs. Boards 1 to 3 go side by sid
 | `hot-1.jpg`, `hot-2.jpg`, `hot-3.jpg` | Left TV, bottom right: Café Latte, Mocha, Chai Tea Latte (photos added) |
 | `cold-slide-1.jpg`, `cold-slide-2.jpg`, `cold-slide-3.jpg` | Middle TV slideshow under the frappes: Iced Vietnamese Coffee, Thai Iced Tea, Cold Brew (photos added) |
 | `smoothie-1.jpg`, `smoothie-2.jpg` | Middle TV, under the smoothies: Mocha Frappe, Malibu Smoothie (photos added) |
-| `food-breakfast-plate.jpg`, `food-slide-2.jpg`, `-4`, `-5`, `-6` | Right TV slideshow under the omelettes: Breakfast Plate, Egg & Cheese + Meat (Ham), Nova Lox, Pastrami & Swiss, Veggie CC & Avo (photos added) |
+| `food-breakfast-plate.jpg`, `food-slide-2.jpg`, `-4`, `-5`, `-6`, `food-tuna.jpg`, `food-blt.jpg`, `food-ham-egg-cheese.jpg` | Right TV slideshow under the omelettes: Breakfast Plate, Ham, Egg & Cheese Bagel, Nova Lox, Pastrami & Swiss, Veggie CC & Avo, Tuna, BLT, Ham, Egg & Cheese Croissant (photos added) |
 
 To change a caption, or add a fourth picture to a slideshow, edit the `PHOTOS` list in `menu-board/board.js`.
 

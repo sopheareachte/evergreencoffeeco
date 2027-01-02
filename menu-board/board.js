@@ -153,10 +153,13 @@ var PHOTOS = {
   ],
   foodSlides: [
     [['photos/food-breakfast-plate.jpg', 'art/croissant-sandwich.svg', 'Breakfast Plate'],
-     ['photos/food-slide-2.jpg', 'art/bagel-sandwich.svg', 'Egg & Cheese + Meat (Ham)'],
+     ['photos/food-slide-2.jpg', 'art/bagel-sandwich.svg', 'Ham, Egg & Cheese Bagel'],
      ['photos/food-slide-4.jpg', 'art/bagel-sandwich.svg', 'Nova Lox'],
      ['photos/food-slide-5.jpg', 'art/bagel-sandwich.svg', 'Pastrami & Swiss'],
-     ['photos/food-slide-6.jpg', 'art/bagel-sandwich.svg', 'Veggie CC & Avo']]
+     ['photos/food-slide-6.jpg', 'art/bagel-sandwich.svg', 'Veggie CC & Avo'],
+     ['photos/food-tuna.jpg', 'art/bagel-sandwich.svg', 'Tuna'],
+     ['photos/food-blt.jpg', 'art/bagel-sandwich.svg', 'BLT'],
+     ['photos/food-ham-egg-cheese.jpg', 'art/croissant-sandwich.svg', 'Ham, Egg & Cheese Croissant']]
   ]
 };
 
