@@ -7,7 +7,7 @@ var MENU = {
     tag: 'Something hot',
     espresso: [
       ['Cappuccino', '4.50', '5.75', '5.95'],
-      ['“Rose”uccino', '5.50', '6.50', '6.95', 'cappuccino with Mexican mocha'],
+      ['“Rose”uccino', '5.50', '6.50', '6.95', 'cappuccino with Mexican chocolate'],
       ['Latte', '4.50', '5.75', '5.95'],
       ['Caramel Latte*', '5.25', '6.25', '6.95'],
       ['Vanilla Latte*', '5.25', '6.25', '6.95'],
@@ -148,13 +148,12 @@ var PHOTOS = {
      ['photos/cold-slide-3.jpg', 'art/cold-brew.svg', 'Cold Brew']]
   ],
   smoothies: [
-    [['photos/smoothie-1.jpg', 'art/smoothie.svg', 'Mocha Frapp']],
+    [['photos/smoothie-1.jpg', 'art/smoothie.svg', 'Mocha Frappe']],
     [['photos/smoothie-2.jpg', 'art/orange-mango.svg', 'Malibu Smoothie']]
   ],
   foodSlides: [
-    [['photos/food-slide-1.jpg', 'art/croissant-sandwich.svg', 'Breakfast Plate'],
+    [['photos/food-breakfast-plate.jpg', 'art/croissant-sandwich.svg', 'Breakfast Plate'],
      ['photos/food-slide-2.jpg', 'art/bagel-sandwich.svg', 'Egg & Cheese + Meat (Ham)'],
-     ['photos/food-slide-3.jpg', 'art/bagel-sandwich.svg', 'Bacon, Ham & Cheese'],
      ['photos/food-slide-4.jpg', 'art/bagel-sandwich.svg', 'Nova Lox'],
      ['photos/food-slide-5.jpg', 'art/bagel-sandwich.svg', 'Pastrami & Swiss'],
      ['photos/food-slide-6.jpg', 'art/bagel-sandwich.svg', 'Veggie CC & Avo']]
@@ -214,7 +213,7 @@ function render(screen) {
   } else if (screen === 'cold') {
     h += '<div class="grid cold">' +
       '<section class="sec roomy">' + headAll('Iced', '20 oz') + m.iced.map(function (r) { return row(r[0], r[1]); }).join('') + '</section>' +
-      '<div class="stack"><section class="sec roomy">' + headAll('Frapps', '20 oz', m.frappPrice) +
+      '<div class="stack"><section class="sec roomy">' + headAll('Frappes', '20 oz', m.frappPrice) +
         '<div class="list2">' + m.frapps.map(function (n) { return '<span>' + esc(n) + '</span>'; }).join('') + '</div></section>' +
         '<div class="tiles">' + tile(PHOTOS.coldSlides) + '</div></div>' +
       '<div class="stack"><section class="sec">' + headAll('Smoothies', '20 oz', m.smoothiePrice) +

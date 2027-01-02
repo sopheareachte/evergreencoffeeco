@@ -58,11 +58,11 @@ The `menu-board` folder holds the menu for the TVs. Boards 1 to 3 go side by sid
 | TV | Address (after the site is on GitHub Pages) | Shows |
 | --- | --- | --- |
 | Left | `https://YOUR-SITE-URL/menu-board/tv1.html` | Something hot: espresso drinks, coffee, hot chocolate and tea, add-ons |
-| Middle | `https://YOUR-SITE-URL/menu-board/tv2.html` | Something cold: iced drinks, frapps, smoothies |
+| Middle | `https://YOUR-SITE-URL/menu-board/tv2.html` | Something cold: iced drinks, frappes, smoothies |
 | Right | `https://YOUR-SITE-URL/menu-board/tv3.html` | Something to eat: breakfast sandwiches, sandwiches, bagels, pastries |
 | Board 4 | `https://YOUR-SITE-URL/menu-board/tv4.html` | Slideshow: Top Drinks, Matcha Series, Fruit Refreshers, Vietnamese Coffee Series |
 
-**Setting up each LG TV:** open the **Web Browser** app, type the address, and turn on full screen. In the TV settings, turn off the screen saver and any "auto power off" or energy-saving timer so the menu stays on all day.
+**Setting up each LG TV:** open the **Web Browser** app, type the address, then press **OK** on the remote once: the menu goes full screen and the browser's thin grey bar disappears. Press OK again after the TV restarts or the page reloads. In the TV settings, turn off the screen saver and any "auto power off" or energy-saving timer so the menu stays on all day.
 
 **Changing prices:** every price for the TVs is in `menu-board/board.js`, in one list near the top. Change it there and upload the file; the TVs reload on their own within 15 minutes. (The website menu in `index.html` and the printed table menu are separate, so update those too.)
 
@@ -73,9 +73,9 @@ The `menu-board` folder holds the menu for the TVs. Boards 1 to 3 go side by sid
 | File name | Where it shows |
 | --- | --- |
 | `hot-1.jpg`, `hot-2.jpg`, `hot-3.jpg` | Left TV, bottom right: Café Latte, Mocha, Chai Tea Latte (photos added) |
-| `cold-slide-1.jpg`, `cold-slide-2.jpg`, `cold-slide-3.jpg` | Middle TV slideshow under the frapps: Iced Vietnamese Coffee, Thai Iced Tea, Cold Brew (photos added) |
-| `smoothie-1.jpg`, `smoothie-2.jpg` | Middle TV, under the smoothies: Mocha Frapp, Malibu Smoothie (photos added) |
-| `food-slide-1.jpg` to `food-slide-6.jpg` | Right TV slideshow under the omelettes: Breakfast Plate, Egg & Cheese + Meat (Ham), Bacon, Ham & Cheese, Nova Lox, Pastrami & Swiss, Veggie CC & Avo (photos added) |
+| `cold-slide-1.jpg`, `cold-slide-2.jpg`, `cold-slide-3.jpg` | Middle TV slideshow under the frappes: Iced Vietnamese Coffee, Thai Iced Tea, Cold Brew (photos added) |
+| `smoothie-1.jpg`, `smoothie-2.jpg` | Middle TV, under the smoothies: Mocha Frappe, Malibu Smoothie (photos added) |
+| `food-breakfast-plate.jpg`, `food-slide-2.jpg`, `-4`, `-5`, `-6` | Right TV slideshow under the omelettes: Breakfast Plate, Egg & Cheese + Meat (Ham), Nova Lox, Pastrami & Swiss, Veggie CC & Avo (photos added) |
 
 To change a caption, or add a fourth picture to a slideshow, edit the `PHOTOS` list in `menu-board/board.js`.
 
